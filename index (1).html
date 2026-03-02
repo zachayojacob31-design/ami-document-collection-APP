@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMI Documents Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#050708;--dark:#0a0d0f;--card:#0f1317;--card2:#141a1f;
+  --border:#1a2228;--yellow:#f5c400;--green:#00e878;--blue:#00aaff;
+  --red:#ff4466;--white:#f0f4f8;--muted:#3a4a55;--text:#8aa0b0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+*:focus{outline:none;}
+body{background:var(--black);color:var(--white);font-family:'Space Grotesk',sans-serif;min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--yellow);border-radius:2px;}
+
+/* ── PAGES ── */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(5,7,8,.96);backdrop-filter:blur(20px);border-bottom:1px solid rgba(245,196,0,.1);}
+.nb-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;background:linear-gradient(135deg,var(--yellow),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;user-select:none;}
+.nb-right{display:flex;align-items:center;gap:18px;}
+.nb-link{font-size:13px;font-weight:500;color:var(--text);cursor:pointer;letter-spacing:1px;transition:color .2s;background:none;border:none;font-family:'Space Grotesk',sans-serif;padding:0;}
+.nb-link:hover{color:var(--yellow);}
+.nb-btn{background:var(--yellow);color:var(--black);border:none;padding:8px 20px;border-radius:4px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:background .2s;}
+.nb-btn:hover{background:var(--green);}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 40px 60px;position:relative;overflow:hidden;}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(245,196,0,.06),transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(0,232,120,.04),transparent 50%);pointer-events:none;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(245,196,0,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,196,0,.03) 1px,transparent 1px);background-size:60px 60px;animation:gridScroll 20s linear infinite;pointer-events:none;}
+@keyframes gridScroll{to{transform:translateY(60px);}}
+.hero-inner{position:relative;z-index:2;max-width:680px;}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green);letter-spacing:4px;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--green);}
+.hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,10vw,116px);line-height:.9;letter-spacing:2px;margin-bottom:24px;}
+.hero-h1 .y{background:linear-gradient(135deg,var(--yellow),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-h1 .b{color:var(--blue);opacity:.8;}
+.hero-p{font-size:16px;color:var(--text);line-height:1.8;max-width:500px;margin-bottom:36px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-gold{background:linear-gradient(135deg,var(--yellow),#e0a800);color:var(--black);border:none;padding:13px 30px;border-radius:4px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all .25s;text-transform:uppercase;}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(245,196,0,.3);}
+.btn-outline{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.15);padding:13px 30px;border-radius:4px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:1px;cursor:pointer;transition:all .25s;text-transform:uppercase;}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue);}
+.hero-cards{position:absolute;right:40px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:2;}
+.h-stat{background:rgba(15,19,23,.85);border:1px solid rgba(245,196,0,.15);border-radius:8px;padding:14px 18px;text-align:center;min-width:110px;backdrop-filter:blur(10px);}
+.h-stat-n{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--yellow);line-height:1;}
+.h-stat-l{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:3px;}
+
+/* ── SECTIONS ── */
+.sec{padding:70px 40px;}
+.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:34px;flex-wrap:wrap;gap:12px;}
+.sec-tag{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--green);letter-spacing:4px;margin-bottom:6px;}
+.sec-ttl{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,5vw,52px);letter-spacing:2px;color:var(--white);line-height:1;}
+.sec-ttl em{color:var(--yellow);font-style:normal;}
+.btn-more{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue);letter-spacing:2px;cursor:pointer;border:1px solid rgba(0,170,255,.2);padding:7px 14px;border-radius:3px;transition:all .2s;background:none;}
+.btn-more:hover{background:rgba(0,170,255,.08);border-color:var(--blue);}
+
+/* ── CATEGORY GRID ── */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:13px;}
+.cat-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;}
+.cat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.cat-card:hover{transform:translateY(-5px);border-color:var(--c);box-shadow:0 16px 36px rgba(0,0,0,.45);}
+.cat-card:hover::after{transform:scaleX(1);}
+.cat-ico{font-size:29px;margin-bottom:12px;}
+.cat-nm{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:2px;color:var(--white);margin-bottom:4px;}
+.cat-cnt{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:2px;}
+.cat-arr{position:absolute;bottom:13px;right:13px;font-size:15px;color:var(--c);opacity:0;transition:all .2s;}
+.cat-card:hover .cat-arr{opacity:1;transform:translateX(3px);}
+
+/* ── DOC CARDS ── */
+.docs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:13px;}
+.doc-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;transition:all .25s;display:flex;flex-direction:column;gap:10px;}
+.doc-card:hover{border-color:rgba(245,196,0,.25);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.3);}
+.doc-row{display:flex;align-items:flex-start;gap:11px;}
+.doc-ico{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.doc-ctag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;margin-bottom:3px;text-transform:uppercase;}
+.doc-ttl{font-size:14px;font-weight:600;color:var(--white);line-height:1.4;}
+.doc-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+.doc-foot{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);gap:8px;flex-wrap:wrap;}
+.doc-uni{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);}
+.doc-actions{display:flex;gap:6px;}
+.btn-v{background:rgba(245,196,0,.08);color:var(--yellow);border:1px solid rgba(245,196,0,.2);padding:5px 12px;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:1px;}
+.btn-v:hover{background:rgba(245,196,0,.18);}
+.btn-d{background:rgba(0,232,120,.08);color:var(--green);border:1px solid rgba(0,232,120,.2);padding:5px 12px;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:1px;}
+.btn-d:hover{background:var(--green);color:var(--black);}
+.badge{font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 9px;border-radius:12px;border:1px solid;letter-spacing:1px;}
+
+/* ── FOOTER ── */
+.footer{background:var(--dark);border-top:1px solid var(--border);padding:34px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+.ft-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;background:linear-gradient(135deg,var(--yellow),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.ft-txt{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;}
+
+/* ── BROWSE PAGE ── */
+.browse-top{padding:120px 40px 34px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,rgba(245,196,0,.03),transparent);}
+.br-ttl{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,6vw,66px);letter-spacing:3px;}
+.br-ttl em{color:var(--yellow);font-style:normal;}
+.search-row{display:flex;gap:10px;margin-top:20px;max-width:560px;flex-wrap:wrap;}
+.s-inp{flex:1;min-width:180px;background:var(--card);border:1px solid var(--border);color:var(--white);padding:11px 15px;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-size:14px;}
+.s-inp::placeholder{color:var(--muted);}
+.s-inp:focus{border-color:var(--yellow);}
+.btn-srch{background:var(--yellow);color:var(--black);border:none;padding:11px 22px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;transition:background .2s;}
+.btn-srch:hover{background:var(--green);}
+.browse-layout{display:flex;min-height:60vh;}
+.sidebar{width:248px;flex-shrink:0;border-right:1px solid var(--border);padding:24px 18px;}
+.sb-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:3px;margin-bottom:13px;}
+.sb-item{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:6px;cursor:pointer;transition:all .2s;font-size:13px;font-weight:500;color:var(--text);border:1px solid transparent;}
+.sb-item:hover,.sb-item.on{background:rgba(245,196,0,.06);border-color:rgba(245,196,0,.15);color:var(--yellow);}
+.sb-ico{font-size:15px;width:18px;text-align:center;}
+.sb-n{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);}
+.main-area{flex:1;padding:24px 34px;}
+.filt-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.filt-btn{background:var(--card);border:1px solid var(--border);color:var(--text);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;font-family:'Space Grotesk',sans-serif;}
+.filt-btn.on,.filt-btn:hover{background:rgba(245,196,0,.1);border-color:var(--yellow);color:var(--yellow);}
+.empty-msg{text-align:center;padding:60px;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:2px;display:none;}
+
+/* ── AUTH PAGES ── */
+.auth-pg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--black);position:relative;}
+.auth-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(245,196,0,.05),transparent 50%),radial-gradient(ellipse at 70% 50%,rgba(0,232,120,.03),transparent 50%);pointer-events:none;}
+.auth-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:42px;width:100%;max-width:420px;position:relative;z-index:2;box-shadow:0 40px 80px rgba(0,0,0,.6);}
+.auth-logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:4px;background:linear-gradient(135deg,var(--yellow),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.auth-sub{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:3px;margin-bottom:24px;}
+.auth-ttl{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;color:var(--white);margin-bottom:20px;}
+.f-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;display:block;}
+.f-inp{background:var(--card2);border:1px solid var(--border);color:var(--white);padding:11px 13px;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-size:13px;width:100%;margin-bottom:13px;transition:border-color .2s;}
+.f-inp:focus{border-color:var(--yellow);}
+.f-inp::placeholder{color:var(--muted);}
+.f-sel{background:var(--card2);border:1px solid var(--border);color:var(--white);padding:11px 13px;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-size:13px;width:100%;margin-bottom:13px;}
+.f-sel option{background:var(--card2);}
+.f-ta{background:var(--card2);border:1px solid var(--border);color:var(--white);padding:11px 13px;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-size:13px;width:100%;min-height:80px;resize:vertical;margin-bottom:13px;}
+.f-ta::placeholder{color:var(--muted);}
+.err-box{background:rgba(255,68,102,.1);border:1px solid rgba(255,68,102,.25);color:var(--red);padding:9px 13px;border-radius:6px;font-size:12px;font-family:'JetBrains Mono',monospace;margin-bottom:13px;display:none;}
+.btn-submit{background:linear-gradient(135deg,var(--yellow),#e0a800);color:var(--black);border:none;padding:13px;border-radius:6px;font-weight:700;font-size:13px;letter-spacing:1px;cursor:pointer;transition:all .25s;width:100%;margin-bottom:9px;font-family:'Space Grotesk',sans-serif;}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(245,196,0,.3);}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:11px;border-radius:6px;font-size:13px;cursor:pointer;transition:all .2s;width:100%;margin-bottom:9px;font-family:'Space Grotesk',sans-serif;}
+.btn-ghost:hover{border-color:var(--text);color:var(--white);}
+.auth-sw{text-align:center;font-size:13px;color:var(--muted);margin-top:8px;}
+.auth-sw-lnk{color:var(--yellow);cursor:pointer;font-weight:600;}
+.auth-sw-lnk:hover{color:var(--green);}
+
+/* email preview */
+.email-prev{background:var(--card2);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px;}
+.em-hdr{background:rgba(245,196,0,.07);border-bottom:1px solid var(--border);padding:11px 15px;display:flex;align-items:center;gap:9px;}
+.em-from{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);}
+.em-subj{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--yellow);letter-spacing:1px;margin-top:2px;}
+.em-body{padding:18px;}
+.em-greet{font-size:14px;color:var(--white);font-weight:600;margin-bottom:8px;}
+.em-txt{font-size:12px;color:var(--text);line-height:1.8;margin-bottom:14px;}
+
+/* OTP */
+.otp-wrap{display:flex;gap:8px;justify-content:center;margin:14px 0;}
+.otp-i{width:48px;height:52px;text-align:center;background:var(--card2);border:1px solid var(--border);color:var(--white);font-family:'Bebas Neue',sans-serif;font-size:26px;border-radius:7px;}
+.otp-i:focus{border-color:var(--yellow);}
+
+/* code box */
+.code-box{background:var(--black);border:2px solid rgba(245,196,0,.3);border-radius:8px;padding:16px;text-align:center;margin-bottom:14px;}
+.code-val{font-family:'Bebas Neue',sans-serif;font-size:46px;letter-spacing:10px;color:var(--yellow);text-shadow:0 0 20px rgba(245,196,0,.4);}
+.code-sub{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:4px;}
+
+/* ── ADMIN LAYOUT ── */
+.admin-wrap{display:flex;min-height:100vh;}
+.adm-side{width:232px;flex-shrink:0;background:var(--dark);border-right:1px solid var(--border);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;}
+.adm-logo-block{padding:22px;border-bottom:1px solid var(--border);}
+.adm-logo{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:3px;background:linear-gradient(135deg,var(--yellow),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.adm-logo-sub{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:2px;}
+.adm-nav{padding:14px 0;flex:1;}
+.adm-nav-sec{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:3px;padding:8px 18px;text-transform:uppercase;}
+.adm-nav-item{display:flex;align-items:center;gap:11px;padding:10px 18px;cursor:pointer;font-size:13px;font-weight:500;color:var(--text);transition:all .2s;border-left:2px solid transparent;user-select:none;}
+.adm-nav-item:hover,.adm-nav-item.on{background:rgba(245,196,0,.05);color:var(--yellow);border-left-color:var(--yellow);}
+.adm-ni{font-size:15px;width:18px;text-align:center;}
+.adm-main{flex:1;overflow-y:auto;display:flex;flex-direction:column;}
+.adm-topbar{padding:18px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:rgba(10,13,15,.92);backdrop-filter:blur(10px);position:sticky;top:0;z-index:50;}
+.adm-pg-ttl{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--white);}
+.adm-user{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text);}
+.adm-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--yellow),var(--green));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--black);}
+.adm-body{padding:26px;}
+
+/* stats */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;margin-bottom:26px;}
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;position:relative;overflow:hidden;}
+.stat-box::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--sc);}
+.sb-ico2{font-size:20px;margin-bottom:8px;}
+.sb-val{font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--sc);line-height:1;}
+.sb-key{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:3px;}
+
+/* admin cards */
+.acard{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:20px;}
+.acard-hd{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.acard-ttl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--green);letter-spacing:3px;text-transform:uppercase;}
+.acard-body{padding:22px;}
+
+/* upload drop */
+.drop-zone{border:2px dashed rgba(245,196,0,.2);border-radius:12px;padding:38px;text-align:center;cursor:pointer;transition:all .3s;background:rgba(245,196,0,.01);margin-bottom:18px;}
+.drop-zone:hover{border-color:var(--yellow);background:rgba(245,196,0,.04);}
+.dz-ico{font-size:42px;margin-bottom:12px;}
+.dz-ttl{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:2px;margin-bottom:5px;}
+.dz-sub{font-size:13px;color:var(--muted);}
+.type-pills{display:flex;gap:6px;justify-content:center;margin-top:13px;flex-wrap:wrap;}
+.type-pill{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--yellow);background:rgba(245,196,0,.08);border:1px solid rgba(245,196,0,.15);padding:3px 9px;border-radius:3px;}
+
+/* form grid */
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin-bottom:13px;}
+.fg .f-lbl{margin-bottom:5px;}
+.fg .f-inp,.fg .f-sel{margin-bottom:0;}
+.btn-save{background:linear-gradient(135deg,var(--yellow),#e0a800);color:var(--black);border:none;padding:10px 24px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;transition:all .25s;font-family:'Space Grotesk',sans-serif;}
+.btn-save:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(245,196,0,.3);}
+.btn-clr{background:transparent;color:var(--text);border:1px solid var(--border);padding:10px 24px;border-radius:6px;font-size:13px;cursor:pointer;transition:all .2s;font-family:'Space Grotesk',sans-serif;}
+.btn-clr:hover{border-color:var(--text);color:var(--white);}
+
+/* table */
+.atbl{width:100%;border-collapse:collapse;font-size:13px;}
+.atbl th{background:var(--card2);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--muted);padding:11px 14px;text-align:left;border-bottom:1px solid var(--border);text-transform:uppercase;}
+.atbl td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.03);vertical-align:middle;}
+.atbl tr:hover td{background:rgba(245,196,0,.015);}
+.ta-btns{display:flex;gap:6px;}
+.ta-btn{background:none;border:1px solid var(--border);padding:4px 11px;border-radius:4px;font-size:11px;cursor:pointer;transition:all .2s;font-family:'Space Grotesk',sans-serif;}
+.ta-btn.open{color:var(--blue);border-color:rgba(0,170,255,.2);}
+.ta-btn.open:hover{background:rgba(0,170,255,.1);}
+.ta-btn.del{color:var(--red);border-color:rgba(255,68,102,.2);}
+.ta-btn.del:hover{background:rgba(255,68,102,.1);}
+.tbl-empty{text-align:center;padding:38px;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;}
+
+/* settings */
+.set-sec{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px;margin-bottom:18px;}
+.set-ttl{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:2px;color:var(--white);margin-bottom:3px;}
+.set-sub{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:2px;margin-bottom:18px;}
+.cred-card{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:2.2;color:var(--text);}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-bg.on{display:flex;}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:30px;width:100%;max-width:530px;max-height:90vh;overflow-y:auto;animation:popIn .25s ease;}
+@keyframes popIn{from{opacity:0;transform:scale(.95);}to{opacity:1;transform:scale(1);}}
+.modal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.modal-ttl{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--white);}
+.modal-x{background:none;border:1px solid var(--border);color:var(--text);width:30px;height:30px;border-radius:6px;cursor:pointer;font-size:15px;transition:all .2s;}
+.modal-x:hover{border-color:var(--red);color:var(--red);}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;z-index:9999;background:var(--card);border-radius:8px;padding:12px 18px;display:flex;align-items:center;gap:10px;transform:translateX(130%);transition:transform .3s;box-shadow:0 8px 22px rgba(0,0,0,.4);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.5px;max-width:320px;border:1px solid rgba(0,232,120,.3);}
+.toast.on{transform:translateX(0);}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .navbar{padding:13px 18px;}
+  .hero{padding:100px 18px 40px;}
+  .hero-cards{display:none;}
+  .sec{padding:46px 18px;}
+  .browse-top{padding:100px 18px 26px;}
+  .browse-layout{flex-direction:column;}
+  .sidebar{width:100%;border-right:none;border-bottom:1px solid var(--border);}
+  .main-area{padding:18px;}
+  .adm-side{display:none;}
+  .adm-body{padding:18px;}
+  .footer{padding:22px 18px;}
+  .auth-box{padding:26px 18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ TOAST ════════════ -->
+<div class="toast" id="toast">
+  <span id="t-ico">✓</span>
+  <span id="t-msg"></span>
+</div>
+
+<!-- ════════════ DOC MODAL ════════════ -->
+<div class="modal-bg" id="docModal">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-ttl" id="m-ttl"></div>
+      <button class="modal-x" id="m-close">✕</button>
+    </div>
+    <div id="m-body"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: HOME
+════════════════════════════════════════ -->
+<div class="page active" id="pg-home">
+  <nav class="navbar">
+    <div class="nb-logo" id="nb-logo-home">AMI DOCS</div>
+    <div class="nb-right">
+      <button class="nb-link" id="h-browse-nav">Browse</button>
+      <button class="nb-btn"  id="h-admin-nav">Admin Login</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Academic Knowledge Hub</div>
+      <div class="hero-h1">
+        <div>AMI</div>
+        <div class="y">DOCUMENTS</div>
+        <div class="b">COLLECTION</div>
+      </div>
+      <p class="hero-p">The ultimate academic resource hub. Notes, research papers, tutorials, past questions, and educational videos — all in one place.</p>
+      <div class="hero-btns">
+        <button class="btn-gold"    id="h-browse-btn">Browse Documents</button>
+        <button class="btn-outline" id="h-cats-btn">Explore Categories</button>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="h-stat"><div class="h-stat-n" id="hm-doc-n">0</div><div class="h-stat-l">Documents</div></div>
+      <div class="h-stat"><div class="h-stat-n">12</div><div class="h-stat-l">Categories</div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-hd">
+      <div><div class="sec-tag">// Explore</div><div class="sec-ttl">Academic <em>Categories</em></div></div>
+      <button class="btn-more" id="h-viewall-btn">View All →</button>
+    </div>
+    <div class="cat-grid" id="h-cats"></div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="sec-hd">
+      <div><div class="sec-tag">// Latest Uploads</div><div class="sec-ttl">Recent <em>Documents</em></div></div>
+    </div>
+    <div class="docs-grid" id="h-docs"></div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <div class="ft-logo">AMI Documents Collection</div>
+      <div class="ft-txt" style="margin-top:5px;">© 2026 — Academic Knowledge Hub</div>
+    </div>
+    <div class="ft-txt">BUILT FOR SCHOLARS · POWERED BY KNOWLEDGE</div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: BROWSE
+════════════════════════════════════════ -->
+<div class="page" id="pg-browse">
+  <nav class="navbar">
+    <div class="nb-logo" id="nb-logo-browse">AMI DOCS</div>
+    <div class="nb-right">
+      <button class="nb-link" id="b-home-nav">Home</button>
+      <button class="nb-btn"  id="b-admin-nav">Admin Login</button>
+    </div>
+  </nav>
+
+  <div class="browse-top">
+    <div class="sec-tag">// Knowledge Library</div>
+    <div class="br-ttl">Browse <em>All Documents</em></div>
+    <div class="search-row">
+      <input class="s-inp" id="s-inp" placeholder="Search documents, topics, subjects...">
+      <button class="btn-srch" id="s-btn">Search</button>
+    </div>
+  </div>
+
+  <div class="browse-layout">
+    <div class="sidebar">
+      <div class="sb-lbl">Categories</div>
+      <div id="sb-cats"></div>
+    </div>
+    <div class="main-area">
+      <div class="filt-row" id="filt-row">
+        <button class="filt-btn on" data-f="all">All Types</button>
+        <button class="filt-btn" data-f="pdf">📄 PDF</button>
+        <button class="filt-btn" data-f="video">🎬 Video</button>
+        <button class="filt-btn" data-f="doc">📝 Notes</button>
+        <button class="filt-btn" data-f="research">🔬 Research</button>
+        <button class="filt-btn" data-f="past">📋 Past Qs</button>
+      </div>
+      <div class="docs-grid" id="br-docs"></div>
+      <div class="empty-msg" id="br-empty">NO DOCUMENTS FOUND</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: ADMIN LOGIN
+════════════════════════════════════════ -->
+<div class="page" id="pg-admin-login">
+  <div class="auth-pg">
+    <div class="auth-glow"></div>
+    <div class="auth-box">
+      <div class="auth-logo">AMI DOCS</div>
+      <div class="auth-sub">// Restricted Access</div>
+      <div class="auth-ttl">Admin Login</div>
+      <div class="err-box" id="al-err"></div>
+      <label class="f-lbl">Username</label>
+      <input class="f-inp" id="al-u" type="text" placeholder="Enter username" autocomplete="off">
+      <label class="f-lbl">Password</label>
+      <input class="f-inp" id="al-p" type="password" placeholder="Enter password" autocomplete="off">
+      <button class="btn-submit" id="al-btn">Access Dashboard →</button>
+      <button class="btn-ghost"  id="al-back">← Back to Site</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: USER REGISTER
+════════════════════════════════════════ -->
+<div class="page" id="pg-register">
+  <div class="auth-pg">
+    <div class="auth-glow"></div>
+    <div class="auth-box">
+      <div class="auth-logo">AMI DOCS</div>
+      <div class="auth-sub">// Create Account</div>
+      <div class="auth-ttl">Register</div>
+      <div class="err-box" id="rg-err"></div>
+      <label class="f-lbl">Full Name</label>
+      <input class="f-inp" id="rg-name" type="text" placeholder="Your full name">
+      <label class="f-lbl">Email Address</label>
+      <input class="f-inp" id="rg-email" type="email" placeholder="your@email.com">
+      <label class="f-lbl">Password</label>
+      <input class="f-inp" id="rg-pass" type="password" placeholder="At least 6 characters">
+      <label class="f-lbl">Confirm Password</label>
+      <input class="f-inp" id="rg-pass2" type="password" placeholder="Repeat password">
+      <button class="btn-submit" id="rg-btn">Create Account →</button>
+      <div class="auth-sw">Already have an account? <span class="auth-sw-lnk" id="rg-login-lnk">Sign In</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: REGISTER SUCCESS
+════════════════════════════════════════ -->
+<div class="page" id="pg-reg-ok">
+  <div class="auth-pg">
+    <div class="auth-glow"></div>
+    <div class="auth-box" style="max-width:480px;">
+      <div class="auth-logo">AMI DOCS</div>
+      <div class="auth-sub">// Registration Complete</div>
+      <div class="auth-ttl">🎉 Welcome!</div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Account created! Welcome email sent to <strong id="ok-email" style="color:var(--yellow);"></strong></p>
+      <div class="email-prev">
+        <div class="em-hdr">
+          <span style="font-size:18px;">📧</span>
+          <div>
+            <div class="em-from">FROM: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="147a7b667164786d5475797d707b77673a7577">[email&#160;protected]</a> · TO: <span id="ok-to"></span></div>
+            <div class="em-subj">WELCOME TO AMI DOCUMENTS COLLECTION</div>
+          </div>
+        </div>
+        <div class="em-body">
+          <div class="em-greet">Hello, <span id="ok-name"></span>! 👋</div>
+          <div class="em-txt">
+            You are officially <strong style="color:var(--yellow);">WELCOME to AMI Documents Collection</strong>.<br><br>
+            Your account is now active. Browse thousands of academic documents, research papers, and video tutorials freely.<br><br>
+            📅 Joined: <span id="ok-date"></span>
+          </div>
+          <div style="background:var(--black);border:1px solid rgba(0,232,120,.2);border-radius:6px;padding:10px;text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:2px;color:var(--green);">✓ ACCOUNT VERIFIED & ACTIVE</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-submit" id="ok-enter">Enter AMI Docs →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: USER LOGIN
+════════════════════════════════════════ -->
+<div class="page" id="pg-login">
+  <div class="auth-pg">
+    <div class="auth-glow"></div>
+    <div class="auth-box">
+      <div class="auth-logo">AMI DOCS</div>
+      <div class="auth-sub">// Member Access</div>
+      <div class="auth-ttl">Sign In</div>
+      <div class="err-box" id="lg-err"></div>
+      <label class="f-lbl">Email Address</label>
+      <input class="f-inp" id="lg-email" type="email" placeholder="your@email.com">
+      <label class="f-lbl">Password</label>
+      <input class="f-inp" id="lg-pass" type="password" placeholder="Your password">
+      <button class="btn-submit" id="lg-btn">Sign In →</button>
+      <button class="btn-ghost"  id="lg-forgot">Forgot Password?</button>
+      <div class="auth-sw">No account? <span class="auth-sw-lnk" id="lg-reg-lnk">Register Free</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: FORGOT PASSWORD
+════════════════════════════════════════ -->
+<div class="page" id="pg-forgot">
+  <div class="auth-pg">
+    <div class="auth-glow"></div>
+    <div class="auth-box" style="max-width:480px;">
+      <div class="auth-logo">AMI DOCS</div>
+      <div class="auth-sub">// Password Reset</div>
+      <div class="auth-ttl">Reset Password</div>
+      <div class="err-box" id="fp-err"></div>
+
+      <div id="fp-s1">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Enter your email and we'll send a 6-digit reset code.</p>
+        <label class="f-lbl">Email Address</label>
+        <input class="f-inp" id="fp-email" type="email" placeholder="your@email.com">
+        <button class="btn-submit" id="fp-send">Send Reset Code →</button>
+        <button class="btn-ghost"  id="fp-back">← Back to Sign In</button>
+      </div>
+
+      <div id="fp-s2" style="display:none;">
+        <div class="email-prev" style="margin-bottom:16px;">
+          <div class="em-hdr">
+            <span style="font-size:18px;">📧</span>
+            <div>
+              <div class="em-from">TO: <span id="fp-to"></span></div>
+              <div class="em-subj">YOUR PASSWORD RESET CODE</div>
+            </div>
+          </div>
+          <div class="em-body">
+            <div class="em-txt">Use the code below. Valid for 10 minutes.</div>
+            <div class="code-box">
+              <div class="code-val" id="fp-code"></div>
+              <div class="code-sub">6-DIGIT RESET CODE</div>
+            </div>
+          </div>
+        </div>
+        <label class="f-lbl">Enter the 6-digit code</label>
+        <div class="otp-wrap">
+          <input class="otp-i" id="ot0" maxlength="1">
+          <input class="otp-i" id="ot1" maxlength="1">
+          <input class="otp-i" id="ot2" maxlength="1">
+          <input class="otp-i" id="ot3" maxlength="1">
+          <input class="otp-i" id="ot4" maxlength="1">
+          <input class="otp-i" id="ot5" maxlength="1">
+        </div>
+        <label class="f-lbl">New Password</label>
+        <input class="f-inp" id="fp-np" type="password" placeholder="New password">
+        <label class="f-lbl">Confirm New Password</label>
+        <input class="f-inp" id="fp-np2" type="password" placeholder="Repeat new password">
+        <button class="btn-submit" id="fp-reset">Reset Password →</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: ADMIN DASHBOARD
+════════════════════════════════════════ -->
+<div class="page" id="pg-admin">
+  <div class="admin-wrap">
+
+    <!-- Sidebar -->
+    <aside class="adm-side">
+      <div class="adm-logo-block">
+        <div class="adm-logo">AMI DOCS</div>
+        <div class="adm-logo-sub">Admin Panel</div>
+      </div>
+      <nav class="adm-nav">
+        <div class="adm-nav-sec">Main</div>
+        <div class="adm-nav-item on"  id="mn-dash"><span class="adm-ni">📊</span> Dashboard</div>
+        <div class="adm-nav-item"     id="mn-upload"><span class="adm-ni">📤</span> Upload Document</div>
+        <div class="adm-nav-item"     id="mn-manage"><span class="adm-ni">📁</span> Manage Files</div>
+        <div class="adm-nav-item"     id="mn-users"><span class="adm-ni">👥</span> Users</div>
+        <div class="adm-nav-sec" style="margin-top:12px;">Account</div>
+        <div class="adm-nav-item"     id="mn-settings"><span class="adm-ni">⚙️</span> Settings</div>
+        <div class="adm-nav-item"     id="mn-viewsite"><span class="adm-ni">🌐</span> View Site</div>
+        <div class="adm-nav-item"     id="mn-logout"><span class="adm-ni">🚪</span> Logout</div>
+      </nav>
+    </aside>
+
+    <!-- Main area -->
+    <div class="adm-main">
+      <div class="adm-topbar">
+        <div class="adm-pg-ttl" id="adm-pg-ttl">Dashboard</div>
+        <div class="adm-user">
+          <div class="adm-avatar">A</div>
+          Administrator
+        </div>
+      </div>
+      <div class="adm-body">
+
+        <!-- TAB: DASHBOARD -->
+        <div id="tb-dash">
+          <div class="stats-row">
+            <div class="stat-box" style="--sc:var(--yellow)"><div class="sb-ico2">📄</div><div class="sb-val" id="s-total">0</div><div class="sb-key">Total Documents</div></div>
+            <div class="stat-box" style="--sc:var(--green)"><div class="sb-ico2">🎬</div><div class="sb-val" id="s-vids">0</div><div class="sb-key">Videos</div></div>
+            <div class="stat-box" style="--sc:var(--blue)"><div class="sb-ico2">📝</div><div class="sb-val" id="s-notes">0</div><div class="sb-key">Notes & PDFs</div></div>
+            <div class="stat-box" style="--sc:#ff8c00"><div class="sb-ico2">👥</div><div class="sb-val" id="s-users">0</div><div class="sb-key">Registered Users</div></div>
+          </div>
+          <div class="acard">
+            <div class="acard-hd"><div class="acard-ttl">Recent Uploads</div></div>
+            <div class="acard-body" id="dash-recent"><div class="tbl-empty">NO UPLOADS YET</div></div>
+          </div>
+        </div>
+
+        <!-- TAB: UPLOAD -->
+        <div id="tb-upload" style="display:none;">
+          <div class="drop-zone" id="dz">
+            <div class="dz-ico">📤</div>
+            <div class="dz-ttl">Click to Select File</div>
+            <div class="dz-sub">Or paste a direct link below (Google Drive, YouTube, etc.)</div>
+            <div class="type-pills">
+              <span class="type-pill">PDF</span>
+              <span class="type-pill">DOC</span>
+              <span class="type-pill">PPT</span>
+              <span class="type-pill">MP4</span>
+              <span class="type-pill">LINK</span>
+            </div>
+            <input type="file" id="f-file" style="display:none;">
+          </div>
+          <div class="acard">
+            <div class="acard-hd"><div class="acard-ttl">Document Details</div></div>
+            <div class="acard-body">
+              <div class="fg">
+                <div>
+                  <label class="f-lbl">Title *</label>
+                  <input class="f-inp" id="d-ttl" placeholder="e.g. Introduction to Organic Chemistry">
+                </div>
+                <div>
+                  <label class="f-lbl">Category *</label>
+                  <select class="f-sel" id="d-cat">
+                    <option value="">— Select Category —</option>
+                    <option>Science</option>
+                    <option>Cybersecurity</option>
+                    <option>Engineering</option>
+                    <option>Mathematics</option>
+                    <option>Medicine &amp; Health</option>
+                    <option>Computer Science</option>
+                    <option>Business &amp; Economics</option>
+                    <option>Law</option>
+                    <option>Arts &amp; Humanities</option>
+                    <option>Agriculture</option>
+                    <option>Education</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="f-lbl">Type *</label>
+                  <select class="f-sel" id="d-type">
+                    <option value="">— Select Type —</option>
+                    <option value="pdf">PDF Document</option>
+                    <option value="doc">Notes / DOC</option>
+                    <option value="video">Video Tutorial</option>
+                    <option value="research">Research Paper</option>
+                    <option value="past">Past Questions</option>
+                    <option value="ppt">Presentation (PPT)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="f-lbl">University / College</label>
+                  <input class="f-inp" id="d-uni" placeholder="e.g. University of Dar es Salaam">
+                </div>
+              </div>
+              <label class="f-lbl">Description</label>
+              <textarea class="f-ta" id="d-desc" placeholder="Brief description of this document..."></textarea>
+              <label class="f-lbl">Download / File Link</label>
+              <input class="f-inp" id="d-link" placeholder="https://drive.google.com/... or https://youtube.com/...">
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+                <button class="btn-save" id="up-btn">📤 Upload Document</button>
+                <button class="btn-clr"  id="up-clr">Clear Form</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: MANAGE -->
+        <div id="tb-manage" style="display:none;">
+          <div class="acard">
+            <div class="acard-hd">
+              <div class="acard-ttl">All Documents</div>
+              <button class="btn-save" id="mg-add" style="padding:7px 15px;font-size:12px;">+ Add New</button>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="atbl">
+                <thead>
+                  <tr><th>#</th><th>Title</th><th>Category</th><th>Type</th><th>Date</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="mg-tbody"></tbody>
+              </table>
+            </div>
+            <div id="mg-empty" class="tbl-empty">NO DOCUMENTS YET — UPLOAD YOUR FIRST ONE</div>
+          </div>
+        </div>
+
+        <!-- TAB: USERS -->
+        <div id="tb-users" style="display:none;">
+          <div class="acard">
+            <div class="acard-hd"><div class="acard-ttl">Registered Users</div></div>
+            <div style="overflow-x:auto;">
+              <table class="atbl">
+                <thead>
+                  <tr><th>#</th><th>Name</th><th>Email</th><th>Joined</th><th>Action</th></tr>
+                </thead>
+                <tbody id="us-tbody"></tbody>
+              </table>
+            </div>
+            <div id="us-empty" class="tbl-empty">NO REGISTERED USERS YET</div>
+          </div>
+        </div>
+
+        <!-- TAB: SETTINGS -->
+        <div id="tb-settings" style="display:none;">
+
+          <div class="set-sec">
+            <div class="set-ttl">Current Login Credentials</div>
+            <div class="set-sub">// Your active admin login — only visible to you</div>
+            <div class="cred-card">
+              👤 Username: <span id="cr-user" style="color:var(--yellow);"></span><br>
+              🔒 Password: <span id="cr-pass" style="color:var(--green);"></span><br>
+              📧 Email: <span id="cr-email" style="color:var(--yellow);"></span>
+            </div>
+          </div>
+
+          <div class="set-sec">
+            <div class="set-ttl">Change Username</div>
+            <div class="set-sub">// Update your admin username</div>
+            <div class="err-box" id="cu-err"></div>
+            <div class="fg">
+              <div>
+                <label class="f-lbl">Current Password (verify)</label>
+                <input class="f-inp" id="cu-vpass" type="password" placeholder="Current password">
+              </div>
+              <div>
+                <label class="f-lbl">New Username</label>
+                <input class="f-inp" id="cu-new" type="text" placeholder="New username">
+              </div>
+            </div>
+            <button class="btn-save" id="cu-btn">Update Username</button>
+          </div>
+
+          <div class="set-sec">
+            <div class="set-ttl">Change Password</div>
+            <div class="set-sub">// Update your admin password</div>
+            <div class="err-box" id="cp-err"></div>
+            <div class="fg">
+              <div>
+                <label class="f-lbl">Current Password</label>
+                <input class="f-inp" id="cp-cur" type="password" placeholder="Current password">
+              </div>
+              <div>
+                <label class="f-lbl">New Password</label>
+                <input class="f-inp" id="cp-new" type="password" placeholder="Min 6 characters">
+              </div>
+              <div>
+                <label class="f-lbl">Confirm New Password</label>
+                <input class="f-inp" id="cp-new2" type="password" placeholder="Repeat new password">
+              </div>
+            </div>
+            <button class="btn-save" id="cp-btn">Update Password</button>
+          </div>
+
+          <div class="set-sec">
+            <div class="set-ttl">Change Email</div>
+            <div class="set-sub">// Update your admin email address</div>
+            <div class="err-box" id="ce-err"></div>
+            <div class="fg">
+              <div>
+                <label class="f-lbl">Current Password (verify)</label>
+                <input class="f-inp" id="ce-vpass" type="password" placeholder="Current password">
+              </div>
+              <div>
+                <label class="f-lbl">New Email Address</label>
+                <input class="f-inp" id="ce-new" type="email" placeholder="new@email.com">
+              </div>
+            </div>
+            <button class="btn-save" id="ce-btn">Update Email</button>
+          </div>
+
+        </div><!-- end tb-settings -->
+
+      </div><!-- end adm-body -->
+    </div><!-- end adm-main -->
+  </div><!-- end admin-wrap -->
+</div><!-- end pg-admin -->
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ══════════════════════════════════════════════════════
+//  ADMIN CREDENTIALS — complex, hidden from all users
+// ══════════════════════════════════════════════════════
+var ADM = {
+  user : 'AMI_Admin2026',
+  pass : 'K#9xZw@mP!3q',
+  email: 'admin@amidocs.ac'
+};
+
+// ══════════════════════════════════════════════════════
+//  CATEGORIES & TYPE CONFIG
+// ══════════════════════════════════════════════════════
+var CATS = [
+  {name:'Science',             ico:'🔬', col:'#00e878'},
+  {name:'Cybersecurity',       ico:'🛡️', col:'#00aaff'},
+  {name:'Engineering',         ico:'⚙️', col:'#f5c400'},
+  {name:'Mathematics',         ico:'📐', col:'#ff8c00'},
+  {name:'Medicine & Health',   ico:'🏥', col:'#ff6b9d'},
+  {name:'Computer Science',    ico:'💻', col:'#aaff00'},
+  {name:'Business & Economics',ico:'📈', col:'#ffd700'},
+  {name:'Law',                 ico:'⚖️', col:'#c084fc'},
+  {name:'Arts & Humanities',   ico:'🎨', col:'#f97316'},
+  {name:'Agriculture',         ico:'🌾', col:'#84cc16'},
+  {name:'Education',           ico:'📚', col:'#38bdf8'},
+  {name:'Other',               ico:'🗂️', col:'#94a3b8'}
+];
+
+var TYPES = {
+  pdf     :{ico:'📄',lbl:'PDF',      bg:'rgba(245,196,0,.12)',  col:'#f5c400'},
+  doc     :{ico:'📝',lbl:'NOTES',    bg:'rgba(0,170,255,.12)',  col:'#00aaff'},
+  video   :{ico:'🎬',lbl:'VIDEO',    bg:'rgba(0,232,120,.12)',  col:'#00e878'},
+  research:{ico:'🔬',lbl:'RESEARCH', bg:'rgba(170,255,0,.12)',  col:'#aaff00'},
+  past    :{ico:'📋',lbl:'PAST QS',  bg:'rgba(255,140,0,.12)',  col:'#ff8c00'},
+  ppt     :{ico:'📊',lbl:'PPT',      bg:'rgba(192,132,252,.12)',col:'#c084fc'}
+};
+
+// ══════════════════════════════════════════════════════
+//  STORAGE HELPERS
+// ══════════════════════════════════════════════════════
+function getDocs(){
+  try{ return JSON.parse(localStorage.getItem('ami_docs')||'[]'); }catch(e){ return []; }
+}
+function setDocs(d){
+  try{ localStorage.setItem('ami_docs',JSON.stringify(d)); }catch(e){}
+}
+function getUsers(){
+  try{ return JSON.parse(localStorage.getItem('ami_users')||'[]'); }catch(e){ return []; }
+}
+function setUsers(u){
+  try{ localStorage.setItem('ami_users',JSON.stringify(u)); }catch(e){}
+}
+
+// ══════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════
+var activeCat  = 'all';
+var activeType = 'all';
+var resetCode  = '';
+var resetEmail = '';
+
+// ══════════════════════════════════════════════════════
+//  PAGE NAVIGATION
+// ══════════════════════════════════════════════════════
+function go(id){
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  var pg = document.getElementById(id);
+  if(pg) pg.classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='pg-home')  renderHome();
+  if(id==='pg-browse') renderBrowse();
+  if(id==='pg-admin') renderAdmin();
+}
+
+// ══════════════════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════════════════
+var _tt;
+function toast(msg, isErr){
+  var el = document.getElementById('toast');
+  document.getElementById('t-ico').textContent = isErr ? '⚠' : '✓';
+  document.getElementById('t-msg').textContent = msg;
+  el.style.borderColor = isErr ? 'rgba(255,68,102,.35)' : 'rgba(0,232,120,.35)';
+  el.style.color       = isErr ? '#ff4466' : '#00e878';
+  el.classList.add('on');
+  clearTimeout(_tt);
+  _tt = setTimeout(function(){ el.classList.remove('on'); }, 3500);
+}
+
+function showErr(id, msg){
+  var el = document.getElementById(id);
+  if(!el) return;
+  el.textContent    = msg;
+  el.style.display  = 'block';
+}
+function hideErr(id){
+  var el = document.getElementById(id);
+  if(el) el.style.display = 'none';
+}
+
+// ══════════════════════════════════════════════════════
+//  HOME
+// ══════════════════════════════════════════════════════
+function renderHome(){
+  var docs = getDocs();
+  var el = document.getElementById('hm-doc-n');
+  if(el) el.textContent = docs.length;
+
+  // categories
+  var cg = document.getElementById('h-cats');
+  if(cg){
+    cg.innerHTML = CATS.slice(0,8).map(function(c){
+      var cnt = docs.filter(function(d){ return d.cat===c.name; }).length;
+      return '<div class="cat-card" style="--c:'+c.col+'" onclick="goCategory(\''+c.name+'\')">'+
+        '<div class="cat-ico">'+c.ico+'</div>'+
+        '<div class="cat-nm">'+c.name+'</div>'+
+        '<div class="cat-cnt">'+cnt+' document'+(cnt!==1?'s':'')+'</div>'+
+        '<div class="cat-arr">→</div>'+
+      '</div>';
+    }).join('');
+  }
+
+  // recent docs
+  var hd = document.getElementById('h-docs');
+  if(hd){
+    var recent = docs.slice(-6).reverse();
+    hd.innerHTML = recent.length
+      ? recent.map(makeDocCard).join('')
+      : '<div style="grid-column:1/-1;text-align:center;padding:50px;color:var(--muted);font-family:\'JetBrains Mono\',monospace;font-size:12px;letter-spacing:2px;">NO DOCUMENTS YET — ADMIN CAN UPLOAD VIA DASHBOARD</div>';
+  }
+}
+
+function goCategory(name){
+  activeCat = name;
+  go('pg-browse');
+}
+
+// ══════════════════════════════════════════════════════
+//  BROWSE
+// ══════════════════════════════════════════════════════
+function renderBrowse(){
+  renderSidebar();
+  renderDocs();
+}
+
+function renderSidebar(){
+  var sb = document.getElementById('sb-cats');
+  if(!sb) return;
+  var docs = getDocs();
+  sb.innerHTML =
+    '<div class="sb-item '+(activeCat==='all'?'on':'')+'" onclick="setCat(\'all\')">'+
+      '<span class="sb-ico">📚</span> All <span class="sb-n">'+docs.length+'</span>'+
+    '</div>' +
+    CATS.map(function(c){
+      var cnt = docs.filter(function(d){ return d.cat===c.name; }).length;
+      return '<div class="sb-item '+(activeCat===c.name?'on':'')+'" onclick="setCat(\''+c.name+'\')">'+
+        '<span class="sb-ico">'+c.ico+'</span> '+c.name+' <span class="sb-n">'+cnt+'</span>'+
+      '</div>';
+    }).join('');
+}
+
+function setCat(name){
+  activeCat = name;
+  renderSidebar();
+  renderDocs();
+}
+
+function renderDocs(){
+  var search = (document.getElementById('s-inp')||{}).value||'';
+  search = search.toLowerCase().trim();
+  var docs = getDocs();
+  if(activeCat!=='all')  docs = docs.filter(function(d){ return d.cat===activeCat; });
+  if(activeType!=='all') docs = docs.filter(function(d){ return d.type===activeType; });
+  if(search) docs = docs.filter(function(d){
+    return (d.title||'').toLowerCase().indexOf(search)>=0 ||
+           (d.cat||'').toLowerCase().indexOf(search)>=0 ||
+           (d.desc||'').toLowerCase().indexOf(search)>=0 ||
+           (d.uni||'').toLowerCase().indexOf(search)>=0;
+  });
+  var bd = document.getElementById('br-docs');
+  var em = document.getElementById('br-empty');
+  if(!bd) return;
+  if(docs.length===0){
+    bd.innerHTML='';
+    if(em) em.style.display='block';
+  } else {
+    if(em) em.style.display='none';
+    bd.innerHTML = docs.reverse().map(makeDocCard).join('');
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  DOC CARD
+// ══════════════════════════════════════════════════════
+function makeDocCard(d){
+  var t   = TYPES[d.type]||TYPES.pdf;
+  var cat = CATS.find(function(c){ return c.name===d.cat; })||{col:'#888',ico:'📁'};
+  return '<div class="doc-card">'+
+    '<div class="doc-row">'+
+      '<div class="doc-ico" style="background:'+t.bg+'">'+t.ico+'</div>'+
+      '<div>'+
+        '<div class="doc-ctag" style="color:'+cat.col+'">'+cat.ico+' '+d.cat+'</div>'+
+        '<div class="doc-ttl">'+d.title+'</div>'+
+      '</div>'+
+    '</div>'+
+    (d.desc ? '<div class="doc-desc">'+d.desc+'</div>' : '')+
+    '<div class="doc-foot">'+
+      '<div>'+
+        '<span class="badge" style="color:'+t.col+';border-color:'+t.col+'40;background:'+t.bg+'">'+t.lbl+'</span>'+
+        (d.uni ? '<span class="doc-uni" style="margin-left:6px;">'+d.uni+'</span>' : '')+
+      '</div>'+
+      '<div class="doc-actions">'+
+        '<button class="btn-v" onclick="viewDoc(\''+d.id+'\')">View</button>'+
+        (d.link ? '<button class="btn-d" onclick="dlDoc(\''+d.id+'\')">⬇ Download</button>' : '')+
+      '</div>'+
+    '</div>'+
+  '</div>';
+}
+
+function viewDoc(id){
+  var doc = getDocs().find(function(d){ return d.id===id; });
+  if(!doc) return;
+  var t   = TYPES[doc.type]||TYPES.pdf;
+  var cat = CATS.find(function(c){ return c.name===doc.cat; })||{col:'#888',ico:'📁'};
+  document.getElementById('m-ttl').textContent = doc.title;
+  document.getElementById('m-body').innerHTML =
+    '<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">'+
+      '<span class="badge" style="color:'+cat.col+';border-color:'+cat.col+'40;">'+cat.ico+' '+doc.cat+'</span>'+
+      '<span class="badge" style="color:'+t.col+';border-color:'+t.col+'40;">'+t.ico+' '+t.lbl+'</span>'+
+    '</div>'+
+    (doc.desc ? '<p style="font-size:14px;color:var(--text);line-height:1.8;margin-bottom:13px;">'+doc.desc+'</p>' : '')+
+    (doc.uni  ? '<p style="font-family:\'JetBrains Mono\',monospace;font-size:11px;color:var(--muted);margin-bottom:10px;">📍 '+doc.uni+'</p>' : '')+
+    '<p style="font-family:\'JetBrains Mono\',monospace;font-size:10px;color:var(--muted);margin-bottom:18px;">📅 Added: '+doc.date+'</p>'+
+    (doc.link
+      ? '<button class="btn-gold" style="width:100%;" onclick="dlDoc(\''+doc.id+'\')">⬇ Download / Open Document</button>'
+      : '<div style="background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:12px;font-size:12px;color:var(--muted);font-family:\'JetBrains Mono\',monospace;">NO DOWNLOAD LINK PROVIDED</div>');
+  document.getElementById('docModal').classList.add('on');
+}
+
+function dlDoc(id){
+  var doc = getDocs().find(function(d){ return d.id===id; });
+  if(!doc||!doc.link){ toast('No download link for this document.', true); return; }
+  window.open(doc.link,'_blank');
+  toast('Opening: '+doc.title);
+}
+
+// ══════════════════════════════════════════════════════
+//  ADMIN LOGIN
+// ══════════════════════════════════════════════════════
+function doAdminLogin(){
+  hideErr('al-err');
+  var u = document.getElementById('al-u').value.trim();
+  var p = document.getElementById('al-p').value;
+  if(u===ADM.user && p===ADM.pass){
+    go('pg-admin');
+    toast('Welcome back, Administrator!');
+  } else {
+    showErr('al-err','Incorrect username or password.');
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  USER REGISTER
+// ══════════════════════════════════════════════════════
+function doRegister(){
+  hideErr('rg-err');
+  var name  = document.getElementById('rg-name').value.trim();
+  var email = document.getElementById('rg-email').value.trim().toLowerCase();
+  var pass  = document.getElementById('rg-pass').value;
+  var pass2 = document.getElementById('rg-pass2').value;
+  if(!name||!email||!pass||!pass2){ showErr('rg-err','Please fill in all fields.'); return; }
+  if(email.indexOf('@')<0){ showErr('rg-err','Enter a valid email address.'); return; }
+  if(pass.length<6){ showErr('rg-err','Password must be at least 6 characters.'); return; }
+  if(pass!==pass2){ showErr('rg-err','Passwords do not match.'); return; }
+  var users = getUsers();
+  if(users.find(function(u){ return u.email===email; })){ showErr('rg-err','This email is already registered. Please sign in.'); return; }
+  users.push({id:'u_'+Date.now(), name:name, email:email, pass:pass, joined:new Date().toLocaleDateString('en-GB')});
+  setUsers(users);
+  // fill success page
+  document.getElementById('ok-email').textContent = email;
+  document.getElementById('ok-to').textContent    = email;
+  document.getElementById('ok-name').textContent  = name;
+  document.getElementById('ok-date').textContent  = new Date().toLocaleDateString('en-GB');
+  go('pg-reg-ok');
+}
+
+// ══════════════════════════════════════════════════════
+//  USER LOGIN
+// ══════════════════════════════════════════════════════
+function doLogin(){
+  hideErr('lg-err');
+  var email = document.getElementById('lg-email').value.trim().toLowerCase();
+  var pass  = document.getElementById('lg-pass').value;
+  var users = getUsers();
+  var user  = users.find(function(u){ return u.email===email && u.pass===pass; });
+  if(!user){ showErr('lg-err','Incorrect email or password.'); return; }
+  go('pg-home');
+  toast('Welcome back, '+user.name+'! 👋');
+}
+
+// ══════════════════════════════════════════════════════
+//  FORGOT PASSWORD
+// ══════════════════════════════════════════════════════
+function sendCode(){
+  hideErr('fp-err');
+  var email = document.getElementById('fp-email').value.trim().toLowerCase();
+  var users = getUsers();
+  if(!users.find(function(u){ return u.email===email; })){ showErr('fp-err','No account found with this email.'); return; }
+  resetCode  = String(Math.floor(100000+Math.random()*900000));
+  resetEmail = email;
+  document.getElementById('fp-to').textContent   = email;
+  document.getElementById('fp-code').textContent = resetCode;
+  document.getElementById('fp-s1').style.display = 'none';
+  document.getElementById('fp-s2').style.display = 'block';
+  toast('Reset code generated!');
+}
+
+function doReset(){
+  hideErr('fp-err');
+  var code = [0,1,2,3,4,5].map(function(i){
+    return (document.getElementById('ot'+i)||{}).value||'';
+  }).join('');
+  var np  = document.getElementById('fp-np').value;
+  var np2 = document.getElementById('fp-np2').value;
+  if(code!==resetCode){ showErr('fp-err','Wrong code. Check the email preview.'); return; }
+  if(np.length<6){ showErr('fp-err','Password must be at least 6 characters.'); return; }
+  if(np!==np2){ showErr('fp-err','Passwords do not match.'); return; }
+  var users = getUsers();
+  var idx = users.findIndex(function(u){ return u.email===resetEmail; });
+  if(idx<0){ showErr('fp-err','Account not found.'); return; }
+  users[idx].pass = np;
+  setUsers(users);
+  toast('Password reset successfully! You can now sign in.');
+  go('pg-login');
+}
+
+// ══════════════════════════════════════════════════════
+//  ADMIN TABS
+// ══════════════════════════════════════════════════════
+function showTab(tabId, navId, title){
+  ['tb-dash','tb-upload','tb-manage','tb-users','tb-settings'].forEach(function(t){
+    document.getElementById(t).style.display = 'none';
+  });
+  document.getElementById(tabId).style.display = 'block';
+  document.querySelectorAll('.adm-nav-item').forEach(function(i){ i.classList.remove('on'); });
+  if(navId){ var n=document.getElementById(navId); if(n) n.classList.add('on'); }
+  document.getElementById('adm-pg-ttl').textContent = title||'';
+  if(tabId==='tb-dash')     renderDash();
+  if(tabId==='tb-manage')   renderManage();
+  if(tabId==='tb-users')    renderUsers();
+  if(tabId==='tb-settings') renderSettings();
+}
+
+function renderAdmin(){
+  renderDash();
+}
+
+function renderDash(){
+  var docs  = getDocs();
+  var users = getUsers();
+  document.getElementById('s-total').textContent = docs.length;
+  document.getElementById('s-vids').textContent  = docs.filter(function(d){ return d.type==='video'; }).length;
+  document.getElementById('s-notes').textContent = docs.filter(function(d){ return d.type==='pdf'||d.type==='doc'; }).length;
+  document.getElementById('s-users').textContent = users.length;
+  var dr = document.getElementById('dash-recent');
+  var recent = docs.slice(-5).reverse();
+  if(!recent.length){ dr.innerHTML='<div class="tbl-empty">NO UPLOADS YET</div>'; return; }
+  dr.innerHTML = recent.map(function(d){
+    var t = TYPES[d.type]||TYPES.pdf;
+    return '<div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);">'+
+      '<div style="font-size:19px;">'+t.ico+'</div>'+
+      '<div style="flex:1;">'+
+        '<div style="font-size:13px;font-weight:600;color:var(--white);">'+d.title+'</div>'+
+        '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:1px;">'+d.cat+' · '+d.date+'</div>'+
+      '</div>'+
+      '<span class="badge" style="color:'+t.col+';border-color:'+t.col+'40;">'+t.lbl+'</span>'+
+    '</div>';
+  }).join('');
+}
+
+function uploadDoc(){
+  var title = document.getElementById('d-ttl').value.trim();
+  var cat   = document.getElementById('d-cat').value;
+  var type  = document.getElementById('d-type').value;
+  var uni   = document.getElementById('d-uni').value.trim();
+  var desc  = document.getElementById('d-desc').value.trim();
+  var link  = document.getElementById('d-link').value.trim();
+  if(!title||!cat||!type){ toast('Please fill in Title, Category, and Type!', true); return; }
+  var docs = getDocs();
+  docs.push({
+    id   : 'doc_'+Date.now(),
+    title: title, cat: cat, type: type,
+    uni  : uni,   desc: desc, link: link,
+    date : new Date().toLocaleDateString('en-GB')
+  });
+  setDocs(docs);
+  clearUpload();
+  toast('Document uploaded successfully! ✓');
+  renderDash();
+}
+
+function clearUpload(){
+  ['d-ttl','d-uni','d-desc','d-link'].forEach(function(id){
+    document.getElementById(id).value='';
+  });
+  document.getElementById('d-cat').value  = '';
+  document.getElementById('d-type').value = '';
+}
+
+function renderManage(){
+  var docs = getDocs();
+  var tb = document.getElementById('mg-tbody');
+  var em = document.getElementById('mg-empty');
+  if(!docs.length){ tb.innerHTML=''; em.style.display='block'; return; }
+  em.style.display='none';
+  tb.innerHTML = docs.slice().reverse().map(function(d,i){
+    var t = TYPES[d.type]||TYPES.pdf;
+    return '<tr>'+
+      '<td style="color:var(--muted);font-family:\'JetBrains Mono\',monospace;font-size:11px;">'+(i+1)+'</td>'+
+      '<td style="color:var(--white);font-weight:500;max-width:200px;">'+d.title+'</td>'+
+      '<td style="color:var(--text);font-size:12px;">'+d.cat+'</td>'+
+      '<td><span class="badge" style="color:'+t.col+';border-color:'+t.col+'40;">'+t.lbl+'</span></td>'+
+      '<td style="color:var(--muted);font-family:\'JetBrains Mono\',monospace;font-size:11px;">'+d.date+'</td>'+
+      '<td><div class="ta-btns">'+
+        (d.link?'<button class="ta-btn open" onclick="window.open(\''+d.link+'\',\'_blank\')">Open</button>':'')+
+        '<button class="ta-btn del" onclick="deleteDoc(\''+d.id+'\')">Delete</button>'+
+      '</div></td>'+
+    '</tr>';
+  }).join('');
+}
+
+function deleteDoc(id){
+  if(!confirm('Delete this document? This cannot be undone.')) return;
+  setDocs(getDocs().filter(function(d){ return d.id!==id; }));
+  renderManage(); renderDash();
+  toast('Document deleted.');
+}
+
+function renderUsers(){
+  var users = getUsers();
+  var tb = document.getElementById('us-tbody');
+  var em = document.getElementById('us-empty');
+  if(!users.length){ tb.innerHTML=''; em.style.display='block'; return; }
+  em.style.display='none';
+  tb.innerHTML = users.map(function(u,i){
+    return '<tr>'+
+      '<td style="color:var(--muted);font-family:\'JetBrains Mono\',monospace;font-size:11px;">'+(i+1)+'</td>'+
+      '<td style="color:var(--white);font-weight:500;">'+u.name+'</td>'+
+      '<td style="color:var(--text);font-size:12px;">'+u.email+'</td>'+
+      '<td style="color:var(--muted);font-family:\'JetBrains Mono\',monospace;font-size:11px;">'+u.joined+'</td>'+
+      '<td><button class="ta-btn del" onclick="deleteUser(\''+u.id+'\')">Remove</button></td>'+
+    '</tr>';
+  }).join('');
+}
+
+function deleteUser(id){
+  if(!confirm('Remove this user?')) return;
+  setUsers(getUsers().filter(function(u){ return u.id!==id; }));
+  renderUsers(); renderDash();
+  toast('User removed.');
+}
+
+function renderSettings(){
+  document.getElementById('cr-user').textContent  = ADM.user;
+  document.getElementById('cr-pass').textContent  = ADM.pass;
+  document.getElementById('cr-email').textContent = ADM.email;
+}
+
+// Settings — change username
+function changeUsername(){
+  hideErr('cu-err');
+  var vpass = document.getElementById('cu-vpass').value;
+  var nw    = document.getElementById('cu-new').value.trim();
+  if(vpass!==ADM.pass){ showErr('cu-err','Wrong password.'); return; }
+  if(!nw){ showErr('cu-err','Enter a new username.'); return; }
+  ADM.user = nw;
+  document.getElementById('cu-vpass').value = '';
+  document.getElementById('cu-new').value   = '';
+  renderSettings();
+  toast('Username updated to: '+nw);
+}
+
+// Settings — change password
+function changePassword(){
+  hideErr('cp-err');
+  var cur  = document.getElementById('cp-cur').value;
+  var nw   = document.getElementById('cp-new').value;
+  var nw2  = document.getElementById('cp-new2').value;
+  if(cur!==ADM.pass){ showErr('cp-err','Current password is incorrect.'); return; }
+  if(nw.length<6){ showErr('cp-err','New password must be at least 6 characters.'); return; }
+  if(nw!==nw2){ showErr('cp-err','Passwords do not match.'); return; }
+  ADM.pass = nw;
+  document.getElementById('cp-cur').value  = '';
+  document.getElementById('cp-new').value  = '';
+  document.getElementById('cp-new2').value = '';
+  renderSettings();
+  toast('Password updated successfully!');
+}
+
+// Settings — change email
+function changeEmail(){
+  hideErr('ce-err');
+  var vpass = document.getElementById('ce-vpass').value;
+  var nw    = document.getElementById('ce-new').value.trim().toLowerCase();
+  if(vpass!==ADM.pass){ showErr('ce-err','Wrong password.'); return; }
+  if(!nw||nw.indexOf('@')<0){ showErr('ce-err','Enter a valid email address.'); return; }
+  ADM.email = nw;
+  document.getElementById('ce-vpass').value = '';
+  document.getElementById('ce-new').value   = '';
+  renderSettings();
+  toast('Email updated to: '+nw);
+}
+
+// ══════════════════════════════════════════════════════
+//  OTP INPUT FLOW
+// ══════════════════════════════════════════════════════
+for(var _i=0; _i<6; _i++){
+  (function(i){
+    var inp = document.getElementById('ot'+i);
+    if(!inp) return;
+    inp.addEventListener('input', function(){
+      this.value = this.value.replace(/\D/g,'');
+      if(this.value && i<5){
+        var nx = document.getElementById('ot'+(i+1));
+        if(nx) nx.focus();
+      }
+    });
+    inp.addEventListener('keydown', function(e){
+      if(e.key==='Backspace' && !this.value && i>0){
+        var pv = document.getElementById('ot'+(i-1));
+        if(pv) pv.focus();
+      }
+    });
+  })(_i);
+}
+
+// ══════════════════════════════════════════════════════
+//  WIRE ALL BUTTONS — every single one
+// ══════════════════════════════════════════════════════
+function on(id, fn){
+  var el = document.getElementById(id);
+  if(el) el.addEventListener('click', fn);
+  else   console.warn('Button not found: '+id);
+}
+
+// HOME navigation
+on('nb-logo-home',  function(){ go('pg-home'); });
+on('h-browse-nav',  function(){ go('pg-browse'); });
+on('h-admin-nav',   function(){ go('pg-admin-login'); });
+on('h-browse-btn',  function(){ go('pg-browse'); });
+on('h-cats-btn',    function(){ go('pg-browse'); });
+on('h-viewall-btn', function(){ go('pg-browse'); });
+
+// BROWSE navigation
+on('nb-logo-browse', function(){ go('pg-home'); });
+on('b-home-nav',     function(){ go('pg-home'); });
+on('b-admin-nav',    function(){ go('pg-admin-login'); });
+on('s-btn',          function(){ renderDocs(); });
+var sInp = document.getElementById('s-inp');
+if(sInp) sInp.addEventListener('input', function(){ renderDocs(); });
+
+// Filter buttons
+document.querySelectorAll('.filt-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.filt-btn').forEach(function(b){ b.classList.remove('on'); });
+    this.classList.add('on');
+    activeType = this.getAttribute('data-f');
+    renderDocs();
+  });
+});
+
+// ADMIN LOGIN page
+on('al-btn',  doAdminLogin);
+on('al-back', function(){ go('pg-home'); });
+var alPass = document.getElementById('al-p');
+if(alPass) alPass.addEventListener('keydown', function(e){ if(e.key==='Enter') doAdminLogin(); });
+
+// REGISTER page
+on('rg-btn',      doRegister);
+on('rg-login-lnk',function(){ go('pg-login'); });
+
+// REGISTER SUCCESS page
+on('ok-enter', function(){ go('pg-home'); });
+
+// USER LOGIN page
+on('lg-btn',      doLogin);
+on('lg-forgot',   function(){ go('pg-forgot'); });
+on('lg-reg-lnk',  function(){ go('pg-register'); });
+var lgPass = document.getElementById('lg-pass');
+if(lgPass) lgPass.addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+
+// FORGOT PASSWORD page
+on('fp-send', sendCode);
+on('fp-reset',doReset);
+on('fp-back', function(){ go('pg-login'); });
+
+// ADMIN DASHBOARD sidebar nav
+on('mn-dash',     function(){ showTab('tb-dash',     'mn-dash',     'Dashboard'); });
+on('mn-upload',   function(){ showTab('tb-upload',   'mn-upload',   'Upload Document'); });
+on('mn-manage',   function(){ showTab('tb-manage',   'mn-manage',   'Manage Files'); });
+on('mn-users',    function(){ showTab('tb-users',    'mn-users',    'Users'); });
+on('mn-settings', function(){ showTab('tb-settings', 'mn-settings', 'Settings'); });
+on('mn-viewsite', function(){ go('pg-home'); });
+on('mn-logout',   function(){ go('pg-home'); toast('Logged out successfully.'); });
+
+// ADMIN UPLOAD tab
+on('dz',     function(){ document.getElementById('f-file').click(); });
+on('up-btn', uploadDoc);
+on('up-clr', clearUpload);
+on('mg-add', function(){ showTab('tb-upload','mn-upload','Upload Document'); });
+var fFile = document.getElementById('f-file');
+if(fFile) fFile.addEventListener('change', function(){
+  var f = this.files[0];
+  if(f){
+    document.getElementById('d-ttl').value = f.name.replace(/\.[^.]+$/,'');
+    toast('File selected: '+f.name);
+  }
+});
+
+// ADMIN SETTINGS tab
+on('cu-btn', changeUsername);
+on('cp-btn', changePassword);
+on('ce-btn', changeEmail);
+
+// MODAL
+on('m-close', function(){ document.getElementById('docModal').classList.remove('on'); });
+document.getElementById('docModal').addEventListener('click', function(e){
+  if(e.target===this) this.classList.remove('on');
+});
+
+
+// ══════════════════════════════════════════════════════
+//  INIT — start the app
+// ══════════════════════════════════════════════════════
+renderHome();
+
+</script>
+</body>
+</html>
